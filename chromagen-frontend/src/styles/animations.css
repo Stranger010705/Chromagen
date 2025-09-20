@@ -1,0 +1,106 @@
+/* Animated Gradient - Enhanced */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #ff9a9e);
+  background-size: 500% 500%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Floating Blob - Enhanced with rotation */
+@keyframes floatBlob {
+  0% { 
+    transform: translateY(0) translateX(0) rotate(0deg); 
+    border-radius: 60% 40% 30% 70%;
+  }
+  25% { 
+    transform: translateY(-15px) translateX(10px) rotate(90deg); 
+    border-radius: 30% 60% 70% 40%;
+  }
+  50% { 
+    transform: translateY(-20px) translateX(15px) rotate(180deg); 
+    border-radius: 40% 30% 60% 70%;
+  }
+  75% { 
+    transform: translateY(-10px) translateX(5px) rotate(270deg); 
+    border-radius: 70% 60% 40% 30%;
+  }
+  100% { 
+    transform: translateY(0) translateX(0) rotate(360deg); 
+    border-radius: 60% 40% 30% 70%;
+  }
+}
+
+.blob-float {
+  animation: floatBlob 12s ease-in-out infinite;
+}
+
+/* Additional Animations */
+
+/* Pulse Effect */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pulse {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Color Shift */
+@keyframes colorShift {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.color-shift {
+  animation: colorShift 10s linear infinite;
+}
+
+/* Glow Effect */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(139, 92, 246, 0.3); }
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Wiggle for fun interactions */
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Build_n_Bit Login & Profile</title>
+</head>
+<body>
+    <h1>Build_n_Bit Login</h1>
+
+    <!-- Login Form -->
+    <div>
+        <input type="text" id="username" placeholder="Username"><br><br>
+        <input type="password" id="password" placeholder="Password"><br><br>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <h2>Profile</h2>
+    <pre id="profile">Not loaded yet.</pre>
+
+    <h2>Errors</h2>
+    <pre id="error"></pre>
+
+    <script>
+        const BASE_URL = "https://9f82db3e6f56.ngrok-free.app"; // Your backend base URL
+        let accessToken = null;
+
+        async function login() {
+            document.getElementById('error').innerText = "";
+            document.getElementById('profile').innerText = "Loading...";
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch(${BASE_URL}/users/login/, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text();
+                    throw new Error(Login failed: ${res.status} ${errText});
+                }
+
+                const data = await res.json();
+                accessToken = data.access;
+                console.log("Access Token:", accessToken);
+
+                await fetchProfile(); // automatically fetch profile after login
+
+            } catch (err) {
+                document.getElementById('error').innerText = err;
+                document.getElementById('profile').innerText = "Not loaded.";
+            }
+        }
+
+        async function fetchProfile() {
+            if (!accessToken) {
+                document.getElementById('error').innerText = "No access token, cannot fetch profile.";
+                return;
+            }
+
+            try {
+                const res = await fetch(${BASE_URL}/users/profile/, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": Bearer ${accessToken}
+                    }
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text();
+                    throw new Error(Profile fetch failed: ${res.status} ${errText});
+                }
+
+                const profile = await res.json();
+                document.getElementById('profile').innerText = JSON.stringify(profile, null, 2);
+            } catch (err) {
+                document.getElementById('error').innerText = err;
+                document.getElementById('profile').innerText = "Not loaded.";
+            }
+        }
+    </script>
+</body>
+</html>
